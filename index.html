@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Student Analytics</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#eef0ff;
+color:#25234a;
+}
+
+header{
+background:linear-gradient(120deg,#24145f,#5534c7,#327bea);
+color:white;
+padding:30px 25px;
+box-shadow:0 8px 25px #3322a544;
+}
+
+header h1{font-size:27px}
+header p{margin-top:8px;color:#dedbff}
+
+.container{
+max-width:1250px;
+margin:auto;
+padding:25px 18px;
+}
+
+.welcome{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:25px;
+}
+
+.welcome p{color:#777b99;margin-top:6px}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+gap:20px;
+margin-bottom:28px;
+}
+
+.card{
+padding:24px;
+border-radius:18px;
+color:white;
+box-shadow:0 12px 25px #382b7540;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-7px);
+}
+
+.card:nth-child(1){
+background:linear-gradient(135deg,#4932c9,#8270ff);
+}
+.card:nth-child(2){
+background:linear-gradient(135deg,#087ebd,#45c6ed);
+}
+.card:nth-child(3){
+background:linear-gradient(135deg,#079a70,#42d9a2);
+}
+.card:nth-child(4){
+background:linear-gradient(135deg,#d94267,#ff8198);
+}
+.card:nth-child(5){
+background:linear-gradient(135deg,#d17a18,#ffbc51);
+}
+.card:nth-child(6){
+background:linear-gradient(135deg,#5c3caa,#a47be9);
+}
+
+.card p{font-size:14px;opacity:.9}
+.card h2{font-size:32px;margin-top:13px}
+
+.section{
+background:white;
+padding:26px;
+border-radius:18px;
+margin-bottom:25px;
+box-shadow:0 8px 30px #28216b12;
+}
+
+.section h2{
+color:#4932a5;
+margin-bottom:22px;
+font-size:20px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:18px;
+}
+
+label{
+font-size:13px;
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:13px;
+margin-top:8px;
+border:1px solid #deddf0;
+border-radius:9px;
+font-size:14px;
+outline:none;
+}
+
+input:focus{
+border-color:#704de0;
+box-shadow:0 0 8px #704de044;
+}
+
+button{
+border:none;
+border-radius:9px;
+padding:13px 22px;
+background:linear-gradient(120deg,#5132c7,#8862f0);
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{opacity:.85}
+
+.secondary{
+background:#eeeaff;
+color:#5639b8;
+}
+
+.delete{
+background:#e94c68;
+padding:8px 12px;
+margin:0;
+}
+
+#message{
+margin-top:13px;
+font-size:14px;
+font-weight:bold;
+}
+
+#resultCard{
+display:none;
+background:linear-gradient(130deg,#25165e,#5739c7,#3586eb);
+color:white;
+padding:27px;
+border-radius:18px;
+margin-bottom:25px;
+box-shadow:0 12px 30px #4c35bd40;
+}
+
+.result-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:15px;
+margin-top:22px;
+}
+
+.result-box{
+background:#ffffff22;
+padding:18px;
+border-radius:12px;
+}
+
+.result-box small{color:#e0ddff}
+.result-box h2{margin-top:10px;color:white}
+
+.subject-row{
+display:grid;
+grid-template-columns:85px 1fr 40px;
+gap:10px;
+align-items:center;
+margin:15px 0;
+font-size:13px;
+}
+
+.track{
+height:12px;
+background:#e9e7fa;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#6544d7,#27b8ec);
+border-radius:20px;
+}
+
+#resultCard .track{background:#ffffff33}
+#resultCard .fill{background:linear-gradient(90deg,#8cddff,#ffffff)}
+
+.table-wrap{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:720px;
+}
+
+th{
+background:#eeeaff;
+color:#5035b9;
+padding:15px;
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #eee;
+font-size:13px;
+}
+
+.pass{color:#07945c;font-weight:bold}
+.fail{color:#e34455;font-weight:bold}
+
+.overview-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+
+.info-box{
+background:linear-gradient(135deg,#f2efff,#eaf5ff);
+padding:22px;
+border-radius:13px;
+}
+
+.info-box p{color:#777;margin-bottom:10px}
+.info-box h2{color:#5135bb}
+
+.chart-item{margin:20px 0}
+.chart-item p{margin-bottom:9px;font-size:14px}
+
+footer{
+text-align:center;
+padding:25px;
+color:#777;
+}
+
+@media(max-width:600px){
+header h1{font-size:22px}
+.container{padding:16px 12px}
+.section{padding:18px}
+.result-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💎 Student Performance Analytics</h1>
+<p>Advanced Academic Monitoring Dashboard</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<div>
+<h2>Welcome Back! 👋</h2>
+<p>Student Academic Performance Overview</p>
+</div>
+<div id="date"></div>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<p>👨‍🎓 Total Students</p>
+<h2 id="total">0</h2>
+</div>
+
+<div class="card">
+<p>📊 Average Percentage</p>
+<h2 id="average">0%</h2>
+</div>
+
+<div class="card">
+<p>✅ Passed Students</p>
+<h2 id="passed">0</h2>
+</div>
+
+<div class="card">
+<p>❌ Failed Students</p>
+<h2 id="failed">0</h2>
+</div>
+
+<div class="card">
+<p>🏆 Highest Score</p>
+<h2 id="highest">0%</h2>
+</div>
+
+<div class="card">
+<p>📈 Pass Rate</p>
+<h2 id="passRate">0%</h2>
+</div>
+
+</div>
+
+<div class="section">
+<h2>➕ Student Registration & Analysis</h2>
+
+<div class="form-grid">
+
+<div>
+<label>Student Name</label>
+<input id="name" placeholder="Enter name">
+</div>
+
+<div>
+<label>Roll Number</label>
+<input id="roll" placeholder="Enter roll number">
+</div>
+
+<div>
+<label>Subject 1 Marks</label>
+<input id="m1" type="number" min="0" max="100" placeholder="0 - 100">
+</div>
+
+<div>
+<label>Subject 2 Marks</label>
+<input id="m2" type="number" min="0" max="100" placeholder="0 - 100">
+</div>
+
+<div>
+<label>Subject 3 Marks</label>
+<input id="m3" type="number" min="0" max="100" placeholder="0 - 100">
+</div>
+
+<div>
+<label>Subject 4 Marks</label>
+<input id="m4" type="number" min="0" max="100" placeholder="0 - 100">
+</div>
+
+<div>
+<label>Subject 5 Marks</label>
+<input id="m5" type="number" min="0" max="100" placeholder="0 - 100">
+</div>
+
+</div>
+
+<button onclick="addStudent()">Analyze Performance</button>
+<button class="secondary" onclick="clearForm()">Clear Form</button>
+
+<p id="message"></p>
+</div>
+
+<div id="resultCard">
+
+<h2>🌟 Individual Student Report</h2>
+<p id="studentTitle" style="margin-top:10px"></p>
+
+<div class="result-grid">
+<div class="result-box">
+<small>Total Marks</small>
+<h2 id="rTotal">0/500</h2>
+</div>
+
+<div class="result-box">
+<small>Percentage</small>
+<h2 id="rPercent">0%</h2>
+</div>
+
+<div class="result-box">
+<small>Grade</small>
+<h2 id="rGrade">-</h2>
+</div>
+
+<div class="result-box">
+<small>Result</small>
+<h2 id="rStatus">-</h2>
+</div>
+</div>
+
+<h3 style="margin-top:25px">Subject-wise Analysis</h3>
+<div id="subjectBars"></div>
+
+<h3 id="performanceLevel" style="margin-top:22px"></h3>
+
+<button onclick="printReport()">🖨️ Print Report</button>
+</div>
+
+<div class="section">
+<h2>📋 Student Records</h2>
+
+<input id="search" placeholder="Search student name or roll number..."
+oninput="renderTable()">
+
+<div class="table-wrap" style="margin-top:18px">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Roll Number</th>
+<th>Total</th>
+<th>Percentage</th>
+<th>Grade</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="studentTable"></tbody>
+</table>
+</div>
+</div>
+
+<div class="section">
+<h2>📈 Class Performance Overview</h2>
+
+<div class="overview-grid">
+<div class="info-box">
+<p>🏆 Top Performer</p>
+<h2 id="topper">Not Available</h2>
+</div>
+
+<div class="info-box">
+<p>📚 Class Average</p>
+<h2 id="classAvg">0%</h2>
+</div>
+</div>
+
+<h3 style="margin:25px 0 15px">Pass / Fail Analysis</h3>
+
+<div class="chart-item">
+<p>Passed Students: <span id="passText">0%</span></p>
+<div class="track">
+<div class="fill" id="passBar" style="width:0%"></div>
+</div>
+</div>
+
+<div class="chart-item">
+<p>Failed Students: <span id="failText">0%</span></p>
+<div class="track">
+<div class="fill" id="failBar" style="width:0%"></div>
+</div>
+</div>
+
+<h3 style="margin:25px 0 15px">Subject Average Marks</h3>
+<div id="subjectAverages"></div>
+</div>
+
+</div>
+
+<footer>
+💎 Student Performance Analytics | 2026
+</footer>
+
+<script>
+
+let students=[];
+
+try{
+students=JSON.parse(localStorage.getItem("studentRecords"))||[];
+if(!Array.isArray(students))students=[];
+}catch(e){students=[];}
+
+document.getElementById("date").textContent=
+new Date().toLocaleDateString("en-IN");
+
+function escapeHTML(v){
+return String(v).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function grade(p,status){
+if(status==="FAIL")return "F";
+if(p>=90)return "A+";
+if(p>=80)return "A";
+if(p>=70)return "B";
+if(p>=60)return "C";
+if(p>=50)return "D";
+return "E";
+}
+
+function addStudent(){
+
+const name=document.getElementById("name").value.trim();
+const roll=document.getElementById("roll").value.trim();
+const ids=["m1","m2","m3","m4","m5"];
+const values=ids.map(id=>document.getElementById(id).value);
+const msg=document.getElementById("message");
+
+if(!name||!roll||values.some(v=>v==="")){
+msg.style.color="red";
+msg.textContent="Please fill all details!";
+return;
+}
+
+const marks=values.map(Number);
+
+if(marks.some(m=>!Number.isFinite(m)||m<0||m>100)){
+msg.style.color="red";
+msg.textContent="Marks must be between 0 and 100!";
+return;
+}
+
+if(students.some(s=>s.roll.toLowerCase()===roll.toLowerCase())){
+msg.style.color="red";
+msg.textContent="Roll number already exists!";
+return;
+}
+
+const total=marks.reduce((a,b)=>a+b,0);
+const percentage=total/5;
+const status=marks.every(m=>m>=35)?"PASS":"FAIL";
+
+const s={
+name,roll,marks,total,percentage,status,
+grade:grade(percentage,status)
+};
+
+students.push(s);
+save();
+updateDashboard();
+showResult(s);
+clearForm();
+
+msg.style.color="green";
+msg.textContent="Analysis completed successfully!";
+
+}
+
+function clearForm(){
+["name","roll","m1","m2","m3","m4","m5"].forEach(id=>{
+document.getElementById(id).value="";
+});
+}
+
+function save(){
+localStorage.setItem("studentRecords",JSON.stringify(students));
+}
+
+function showResult(s){
+
+document.getElementById("resultCard").style.display="block";
+
+document.getElementById("studentTitle").textContent=
+s.name+" | Roll Number: "+s.roll;
+
+document.getElementById("rTotal").textContent=s.total+"/500";
+document.getElementById("rPercent").textContent=s.percentage.toFixed(2)+"%";
+document.getElementById("rGrade").textContent=s.grade;
+document.getElementById("rStatus").textContent=s.status;
+
+const names=["Subject 1","Subject 2","Subject 3","Subject 4","Subject 5"];
+
+document.getElementById("subjectBars").innerHTML=
+s.marks.map((m,i)=>`
+<div class="subject-row">
+<span>${names[i]}</span>
+<div class="track">
+<div class="fill" style="width:${m}%"></div>
+</div>
+<strong>${m}</strong>
+</div>`).join("");
+
+let level="Needs Improvement";
+
+if(s.percentage>=90)level="Excellent Performance 🌟";
+else if(s.percentage>=80)level="Very Good Performance 👏";
+else if(s.percentage>=70)level="Good Performance 👍";
+else if(s.percentage>=50)level="Average Performance";
+else if(s.status==="PASS")level="Satisfactory Performance";
+else level="Needs Improvement ❗";
+
+document.getElementById("performanceLevel").textContent=
+"Performance Level: "+level;
+
+}
+
+function renderTable(){
+
+const q=document.getElementById("search").value.toLowerCase();
+
+const filtered=students.filter(s=>
+s.name.toLowerCase().includes(q)||
+s.roll.toLowerCase().includes(q)
+);
+
+const table=document.getElementById("studentTable");
+
+if(!filtered.length){
+table.innerHTML=`<tr><td colspan="7" style="text-align:center">
+No student records available.
+</td></tr>`;
+return;
+}
+
+table.innerHTML=filtered.map(s=>{
+const i=students.indexOf(s);
+return `
+<tr>
+<td>${escapeHTML(s.name)}</td>
+<td>${escapeHTML(s.roll)}</td>
+<td>${s.total}/500</td>
+<td>${s.percentage.toFixed(2)}%</td>
+<td>${s.grade}</td>
+<td class="${s.status==="PASS"?"pass":"fail"}">${s.status}</td>
+<td><button class="delete" onclick="deleteStudent(${i})">Delete</button></td>
+</tr>`;
+}).join("");
+
+}
+
+function deleteStudent(i){
+
+if(!confirm("Delete this student?"))return;
+
+students.splice(i,1);
+save();
+updateDashboard();
+
+document.getElementById("resultCard").style.display="none";
+}
+
+function updateDashboard(){
+
+const total=students.length;
+const passed=students.filter(s=>s.status==="PASS").length;
+const failed=total-passed;
+
+const avg=total?
+students.reduce((sum,s)=>sum+s.percentage,0)/total:0;
+
+const highest=total?
+Math.max(...students.map(s=>s.percentage)):0;
+
+const pass=total?passed/total*100:0;
+const fail=total?failed/total*100:0;
+
+document.getElementById("total").textContent=total;
+document.getElementById("average").textContent=avg.toFixed(2)+"%";
+document.getElementById("passed").textContent=passed;
+document.getElementById("failed").textContent=failed;
+document.getElementById("highest").textContent=highest.toFixed(2)+"%";
+document.getElementById("passRate").textContent=pass.toFixed(1)+"%";
+
+document.getElementById("classAvg").textContent=avg.toFixed(2)+"%";
+
+document.getElementById("passText").textContent=pass.toFixed(1)+"%";
+document.getElementById("failText").textContent=fail.toFixed(1)+"%";
+
+document.getElementById("passBar").style.width=pass+"%";
+document.getElementById("failBar").style.width=fail+"%";
+
+if(total){
+const top=[...students].sort((a,b)=>b.percentage-a.percentage)[0];
+document.getElementById("topper").textContent=
+top.name+" ("+top.percentage.toFixed(1)+"%)";
+}else{
+document.getElementById("topper").textContent="Not Available";
+}
+
+const names=["Subject 1","Subject 2","Subject 3","Subject 4","Subject 5"];
+
+document.getElementById("subjectAverages").innerHTML=
+names.map((name,i)=>{
+const a=total?
+students.reduce((sum,s)=>sum+s.marks[i],0)/total:0;
+return `
+<div class="chart-item">
+<p>${name}: ${a.toFixed(1)}/100</p>
+<div class="track">
+<div class="fill" style="width:${a}%"></div>
+</div>
+</div>`;
+}).join("");
+
+renderTable();
+
+}
+
+function printReport(){
+window.print();
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
